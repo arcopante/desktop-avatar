@@ -1,0 +1,206 @@
+.avatar-sprite {
+  cursor: pointer;
+  user-select: none;
+}
+
+.avatar-sprite svg {
+  filter: drop-shadow(0 10px 28px rgba(0,0,0,0.16));
+  overflow: visible !important;
+}
+
+/* ── Whole body float ── */
+.mood-happy svg,
+.mood-idle svg {
+  animation: body-float 4s ease-in-out infinite;
+}
+@keyframes body-float {
+  0%,100% { transform: translateY(0) rotate(0deg); }
+  30%      { transform: translateY(-5px) rotate(0.4deg); }
+  70%      { transform: translateY(-3px) rotate(-0.4deg); }
+}
+
+/* ── Excited ── */
+.mood-excited svg {
+  animation: excited 0.55s ease-in-out infinite alternate;
+}
+@keyframes excited {
+  0%   { transform: translateY(0) rotate(-1.5deg) scale(1); }
+  100% { transform: translateY(-7px) rotate(1.5deg) scale(1.03); }
+}
+
+/* ── Talking ── */
+.mood-talking svg {
+  animation: talk-bob 0.4s ease-in-out infinite alternate;
+}
+@keyframes talk-bob {
+  0%   { transform: translateY(0) rotate(-0.6deg); }
+  100% { transform: translateY(-3px) rotate(0.6deg); }
+}
+
+/* ── Thinking ── */
+.mood-thinking svg {
+  animation: think-tilt 2.2s ease-in-out infinite;
+}
+@keyframes think-tilt {
+  0%,100% { transform: rotate(0deg); }
+  35%     { transform: rotate(2.5deg); }
+  70%     { transform: rotate(-1.5deg); }
+}
+
+/* ── Sleepy ── */
+.mood-sleepy svg {
+  animation: sleepy-droop 3s ease-in-out infinite;
+}
+@keyframes sleepy-droop {
+  0%,100% { transform: rotate(0deg) translateY(0); }
+  45%,60% { transform: rotate(3.5deg) translateY(3px); }
+}
+
+/* ── Surprised ── */
+.mood-surprised svg {
+  animation: surprised-jump 0.4s cubic-bezier(0.36,0.07,0.19,0.97) both;
+}
+@keyframes surprised-jump {
+  0%   { transform: scale(1) translateY(0); }
+  30%  { transform: scale(1.07) translateY(-9px); }
+  60%  { transform: scale(0.96) translateY(2px); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+/* ── Typing watch ── */
+.mood-typing_watch svg {
+  animation: lean-fwd 2s ease-in-out infinite;
+}
+@keyframes lean-fwd {
+  0%,100% { transform: translateY(0) rotate(0deg); }
+  50%     { transform: translateY(2px) rotate(-1.2deg); }
+}
+
+/* ── Torso breathe ── */
+.avatar-torso,
+.avatar-skirt {
+  animation: breathe 4s ease-in-out infinite;
+  transform-origin: 140px 145px;
+}
+@keyframes breathe {
+  0%,100% { transform: scaleY(1); }
+  50%     { transform: scaleY(1.015); }
+}
+
+/* ── Arms idle sway ── */
+.avatar-arm-left {
+  animation: arm-sway-l 4s ease-in-out infinite;
+  transform-origin: 114px 112px;
+}
+.avatar-arm-right {
+  animation: arm-sway-r 4s ease-in-out infinite;
+  transform-origin: 166px 112px;
+}
+@keyframes arm-sway-l {
+  0%,100% { transform: rotate(0deg); }
+  50%     { transform: rotate(2.5deg); }
+}
+@keyframes arm-sway-r {
+  0%,100% { transform: rotate(0deg); }
+  50%     { transform: rotate(-2.5deg); }
+}
+
+
+@keyframes skirt-sway {
+  0%,100% { transform: rotate(0deg) scaleY(1); }
+  30%     { transform: rotate(0.5deg) scaleY(1.01); }
+  70%     { transform: rotate(-0.5deg) scaleY(1.01); }
+}
+
+/* ── Wave arm ── */
+.avatar-wave-arm {
+  animation: wave-arm 0.45s ease-in-out infinite alternate;
+  transform-origin: 166px 112px;
+}
+@keyframes wave-arm {
+  0%   { transform: rotate(-12deg); }
+  100% { transform: rotate(12deg); }
+}
+
+/* ── Thinking bubbles — pulse from small to large (trail effect) ── */
+.thinking-trail circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bubble-trail 1.4s ease-in-out infinite;
+}
+.thinking-trail circle:nth-child(1) { animation-delay: 0s; }
+.thinking-trail circle:nth-child(2) { animation-delay: 0.2s; }
+.thinking-trail circle:nth-child(3) { animation-delay: 0.4s; }
+.thinking-trail circle:nth-child(4) { animation-delay: 0.4s; }
+@keyframes bubble-trail {
+  0%,100% { opacity: 0.6; transform: scale(1); }
+  50%     { opacity: 1; transform: scale(1.15); }
+}
+
+/* ── Zzz float ── */
+.z1 { animation: zfloat 2.5s ease-out infinite; }
+.z2 { animation: zfloat 2.5s ease-out 0.5s infinite; }
+.z3 { animation: zfloat 2.5s ease-out 1s infinite; }
+@keyframes zfloat {
+  0%   { transform: translateY(0) scale(1); opacity: 0.9; }
+  100% { transform: translateY(-20px) scale(1.1); opacity: 0; }
+}
+
+/* ── Mouth talking ── */
+.mood-talking .avatar-mouth {
+  animation: mouth-open 0.3s ease-in-out infinite alternate;
+}
+@keyframes mouth-open {
+  0%   { d: path("M 108 73 Q 120 83 132 73"); }
+  100% { d: path("M 108 73 Q 120 78 132 73"); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar-sprite *, .avatar-sprite { animation: none !important; }
+}
+
+/* ── Blob legs idle swing ── */
+.avatar-leg-left {
+  animation: leg-swing-l 4s ease-in-out infinite;
+  transform-origin: 122px 196px;
+}
+.avatar-leg-right {
+  animation: leg-swing-r 4s ease-in-out infinite;
+  transform-origin: 158px 196px;
+}
+@keyframes leg-swing-l {
+  0%,100% { transform: rotate(0deg); }
+  50%      { transform: rotate(2deg); }
+}
+@keyframes leg-swing-r {
+  0%,100% { transform: rotate(0deg); }
+  50%      { transform: rotate(-2deg); }
+}
+
+/* ── Chat connection dots (right of head → panel) ── */
+.chat-connect-dots circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: connect-pulse 1.6s ease-in-out infinite;
+}
+.chat-connect-dots circle:nth-child(1) { animation-delay: 0s; }
+.chat-connect-dots circle:nth-child(2) { animation-delay: 0.2s; }
+.chat-connect-dots circle:nth-child(3) { animation-delay: 0.4s; }
+@keyframes connect-pulse {
+  0%,100% { opacity: 0.7; transform: scale(1); }
+  50%     { opacity: 1;   transform: scale(1.12); }
+}
+
+/* ── Chat connection bubbles ── */
+.chat-bubbles circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bubble-rise 1.8s ease-in-out infinite;
+}
+.chat-bubbles circle:nth-child(1) { animation-delay: 0s; }
+.chat-bubbles circle:nth-child(2) { animation-delay: 0.25s; }
+.chat-bubbles circle:nth-child(3) { animation-delay: 0.5s; }
+@keyframes bubble-rise {
+  0%,100% { opacity: 0.7; transform: scale(1) translateY(0); }
+  50%     { opacity: 1;   transform: scale(1.1) translateY(-2px); }
+}
