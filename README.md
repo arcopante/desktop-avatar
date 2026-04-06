@@ -170,4 +170,5 @@ desktop-avatar/
 
 ## 📄 Licencia
 
-MIT
+GPL 3.0
+
